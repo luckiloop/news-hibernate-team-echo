@@ -66,8 +66,8 @@ mvn exec:java
 
 Μέλη ομάδας:
 
-- ...
-- ...
+- Sotiria Laki 3212024122
+- Aggelopoulos Panagiotis 3212024001
 
 Κλάδος (branch) αποθετηρίου (repository): `hibernate`
 
