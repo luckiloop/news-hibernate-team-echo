@@ -6,14 +6,13 @@ import jakarta.persistence.EntityManager;
 // Κάθε μέθοδος (method) χρησιμοποιεί τον EntityManager της τρέχουσας δοσοληψίας (transaction).
 public class NewsRepository {
     public void persist(EntityManager em, News news) {
-        // TODO 2a: προσθέστε την οντότητα (entity) στο περιβάλλον διατήρησης (persistence context).
-        throw new UnsupportedOperationException("TODO 2a: persist");
+        em.persist(news);
+
     }
 
     // Η find επιστρέφει null αν δεν υπάρχει εγγραφή (record) με αυτό το αναγνωριστικό (identifier).
     public News findById(EntityManager em, Long id) {
-        // TODO 2b: ανακτήστε τη News με βάση το id.
-        throw new UnsupportedOperationException("TODO 2b: findById");
+        return em.find(News.class, id);
     }
 
     public long count(EntityManager em) {
@@ -29,8 +28,14 @@ public class NewsRepository {
     }
 
     public List<News> searchPublishedByTitle(EntityManager em, String normalizedKeyword) {
-        // TODO 3: JPQL με κατάσταση, υποσυμβολοσειρά τίτλου και ταξινόμηση.
-        throw new UnsupportedOperationException("TODO 3: searchPublishedByTitle");
+        return em.createQuery(
+            "select n from News n "
+            + "where n.status = :status "
+            + "and locate(:keyword, lower(n.title)) > 0 "
+            + "order by n.id", News.class)
+            .setParameter("status", NewsStatus.PUBLISHED)
+            .setParameter("keyword", normalizedKeyword)
+            .getResultList();
     }
 
 }

@@ -56,10 +56,18 @@ public class NewsService {
     }
 
     public News updateDraftTitle(Long id, String title) {
-        String checkedTitle = checkTitle(title);
-        return database.inTransaction(em -> {
-            // TODO 4: ανάκτηση, έλεγχος ύπαρξης και DRAFT, αλλαγή τίτλου.
-            throw new UnsupportedOperationException("TODO 4: updateDraftTitle");
+         String checkedTitle = checkTitle(title);
+         return database.inTransaction(em -> {
+        News news = repository.findById(em, id);
+        if (news == null) {
+            throw new IllegalArgumentException("News not found: " + id);
+        }
+        if (news.getStatus() != NewsStatus.DRAFT) {
+            throw new IllegalStateException("Only DRAFT news can be renamed in this workshop.");
+        }
+        news.setTitle(checkedTitle);
+        // Η οντότητα είναι διαχειριζόμενη. Το Hibernate ανιχνεύει την αλλαγή στο commit.
+        return news;
         });
     }
 

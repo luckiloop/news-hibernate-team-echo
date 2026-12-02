@@ -16,10 +16,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 
-// TODO 1a: δηλώστε ότι η News είναι οντότητα (entity).
+@Entity
 @Table(name = "news")
 public class News {
-    // TODO 1b: πρωτεύον κλειδί (primary key) και αυτόματη παραγωγή με IDENTITY.
+    @Id
+    @GeneratedValue (strategy = GenerationType.IDENTITY) 
     private Long id;
 
     @Column(nullable = false, length = 200)
@@ -37,7 +38,7 @@ public class News {
     @Column(name = "category", nullable = false, length = 30)
     private List<Category> categories = new ArrayList<>();
 
-    // TODO 1c: αποθήκευση του status ως κείμενο.
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private NewsStatus status;
 
